@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhóm 4 | Giày thời trang</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="hero">
+  <div class="hero-content"><p class="eyebrow">NEW COLLECTION 2026</p><h1>BƯỚC ĐI<br><em>THEO CÁCH CỦA BẠN.</em></h1>
+    <p>Khám phá bộ sưu tập sneaker mới nhất. Nâng tầm phong cách mỗi ngày.</p>
+    <a class="btn btn-light" th:href="@{/products}">MUA SẮM NGAY <span>↗</span></a></div>
+  <div class="hero-tag">MOVE<br>YOUR<br>WAY.</div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>SẢN PHẨM NỔI BẬT</h2></div><a th:href="@{/products}" class="text-link">Xem tất cả ↗</a></div>
+  <div class="product-grid">
+    <article class="product-card" th:each="p : ${featured}">
+      <a th:href="@{/products/{id}(id=${p.id})}"><img th:src="${p.imageUrl}" th:alt="${p.name}"></a>
+      <div class="product-meta"><span th:text="${p.brand}"></span><span th:text="${p.category}"></span></div>
+      <h3><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></h3>
+      <div class="product-bottom"><strong th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' đ'"></strong><a th:href="@{/products/{id}(id=${p.id})}">Chi tiết →</a></div>
+    </article>
+  </div>
+</section>
+<section class="promo"><div><p class="eyebrow">FIND YOUR FIT</p><h2>PHONG CÁCH<br>KHÔNG GIỚI HẠN.</h2><a class="btn btn-dark" th:href="@{/products}">KHÁM PHÁ BỘ SƯU TẬP</a></div><div class="promo-number">01<span>/</span>03</div></section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">THE LATEST DROP</p><h2>MỚI NHẤT TẠI CỬA HÀNG</h2></div></div>
+  <div class="product-grid">
+    <article class="product-card" th:each="p, stat : ${products}" th:if="${stat.index < 3}">
+      <a th:href="@{/products/{id}(id=${p.id})}"><img th:src="${p.imageUrl}" th:alt="${p.name}"></a>
+      <div class="product-meta"><span th:text="${p.brand}"></span><span th:text="${p.category}"></span></div>
+      <h3 th:text="${p.name}"></h3><strong th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' đ'"></strong>
+    </article>
+  </div>
+</section>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body></html>

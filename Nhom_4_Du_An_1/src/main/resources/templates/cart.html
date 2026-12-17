@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section">
+    <p class="eyebrow">YOUR SELECTION</p>
+    <h1 class="page-title">GIỎ HÀNG</h1>
+    <div th:if="${#lists.isEmpty(lines)}" class="empty-state"><h2>Giỏ hàng đang trống</h2><a class="btn btn-dark"
+                                                                                             th:href="@{/products}">TIẾP
+        TỤC MUA SẮM</a></div>
+    <div th:unless="${#lists.isEmpty(lines)}" class="cart-layout">
+        <div>
+            <div class="cart-row" th:each="line : ${lines}">
+                <img th:src="${line.product.imageUrl}" alt="Giày">
+                <div class="cart-product"><h3 th:text="${line.product.name}"></h3>
+                    <p th:text="${line.product.brand}"></p>
+                    <strong th:text="${#numbers.formatDecimal(line.product.price,0,'COMMA',0,'POINT')} + ' đ'"></strong>
+                    <form th:action="@{/cart/update}" method="post" class="inline-form"><input type="hidden"
+                                                                                               name="productId"
+                                                                                               th:value="${line.product.id}"><input
+                            type="number" name="quantity" min="0" th:value="${line.quantity}">
+                        <button class="text-link">Cập nhật</button>
+                    </form>
+                    <form th:action="@{/cart/remove}" method="post"><input type="hidden" name="productId"
+                                                                           th:value="${line.product.id}">
+                        <button class="remove-btn">Xóa</button>
+                    </form>
+                </div>
+                <div class="line-total"
+                     th:text="${#numbers.formatDecimal(line.lineTotal,0,'COMMA',0,'POINT')} + ' đ'"></div>
+            </div>
+        </div>
+        <aside class="summary"><h2>TÓM TẮT ĐƠN HÀNG</h2>
+            <div class="summary-line"><span>Tạm tính</span><strong
+                    th:text="${#numbers.formatDecimal(total,0,'COMMA',0,'POINT')} + ' đ'"></strong></div>
+            <div class="summary-line"><span>Phí vận chuyển</span><span>Miễn phí*</span></div>
+            <hr>
+            <div class="summary-line total"><span>Tổng cộng</span><strong
+                    th:text="${#numbers.formatDecimal(total,0,'COMMA',0,'POINT')} + ' đ'"></strong></div>
+            <a class="btn btn-dark full" th:href="@{/checkout}">TIẾN HÀNH THANH TOÁN</a></aside>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

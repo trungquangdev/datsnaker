@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết đơn hàng - DAT SNEAKER</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .info p {
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        select, button {
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        select {
+            min-width: 220px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="detail-container">
+
+    <a th:href="@{/admin/orders}">
+        ← Quay lại danh sách đơn hàng
+    </a>
+
+    <h1>CHI TIẾT ĐƠN HÀNG</h1>
+
+    <div class="info">
+
+        <p>
+            <b>Mã đơn:</b>
+            <span th:text="${order.id}"></span>
+        </p>
+
+        <p>
+            <b>Người nhận:</b>
+            <span th:text="${order.receiverName}"></span>
+        </p>
+
+        <p>
+            <b>Số điện thoại:</b>
+            <span th:text="${order.phone}"></span>
+        </p>
+
+        <p>
+            <b>Địa chỉ:</b>
+            <span th:text="${order.address}"></span>
+        </p>
+
+        <p>
+            <b>Ngày đặt:</b>
+            <span th:text="${order.createdAt}"></span>
+        </p>
+
+        <p>
+            <b>Trạng thái:</b>
+            <span th:text="${order.status}"></span>
+        </p>
+
+        <p style="grid-column: 1 / -1;">
+            <b>Ghi chú:</b>
+            <span th:text="${order.note}"></span>
+        </p>
+
+    </div>
+
+    <h2>SẢN PHẨM ĐÃ ĐẶT</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Size</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.productName}"></td>
+                <td th:text="${item.size}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.price}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(items)}">
+                <td colspan="4">Đơn hàng chưa có sản phẩm.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="total">
+        Tổng tiền:
+        <span th:text="${order.total}"></span> đ
+    </p>
+
+    <hr>
+
+    <h2>XỬ LÝ ĐƠN HÀNG</h2>
+
+    <form
+            th:action="@{/admin/orders/update-status/{id}(id=${order.id})}"
+            method="post">
+
+        <select name="status" required>
+            <option value="Đang xử lý"
+                    th:selected="${order.status == 'Đang xử lý'}">
+                Đang xử lý
+            </option>
+
+            <option value="Đã xác nhận"
+                    th:selected="${order.status == 'Đã xác nhận'}">
+                Đã xác nhận
+            </option>
+
+            <option value="Đang giao"
+                    th:selected="${order.status == 'Đang giao'}">
+                Đang giao
+            </option>
+
+            <option value="Hoàn thành"
+                    th:selected="${order.status == 'Hoàn thành'}">
+                Hoàn thành
+            </option>
+
+            <option value="Đã hủy"
+                    th:selected="${order.status == 'Đã hủy'}">
+                Đã hủy
+            </option>
+        </select>
+
+        <button type="submit">Cập nhật trạng thái</button>
+    </form>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

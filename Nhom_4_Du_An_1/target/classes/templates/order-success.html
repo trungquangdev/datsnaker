@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt hàng thành công</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="empty-state section"><p class="eyebrow">THANK YOU</p>
+    <h1>ĐẶT HÀNG THÀNH CÔNG!</h1>
+    <p>Mã đơn hàng: <strong th:text="${order.id}"></strong></p>
+    <p>Chúng tôi sẽ liên hệ để xác nhận đơn hàng.</p><a class="btn btn-dark" th:href="@{/orders}">XEM ĐƠN HÀNG</a>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

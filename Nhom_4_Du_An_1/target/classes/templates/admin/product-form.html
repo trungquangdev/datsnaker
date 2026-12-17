@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap">
+    <form class="auth-card wide" th:action="@{/admin/products/save}" th:object="${product}" method="post"><p
+            class="eyebrow">ADMIN / PRODUCT</p>
+        <h1>THÔNG TIN SẢN PHẨM</h1><input type="hidden" th:field="*{id}">
+        <label>Tên sản phẩm</label><input th:field="*{name}" required><label>Thương hiệu</label><input
+                th:field="*{brand}" required><label>Danh mục</label><input th:field="*{category}" required><label>Giá
+            bán</label><input type="number" min="0" step="1000" th:field="*{price}" required><label>Link
+            ảnh</label><input th:field="*{imageUrl}"><label>Mô tả</label><textarea th:field="*{description}"
+                                                                                   rows="4"></textarea><label>Size (cách
+            nhau bằng dấu phẩy)</label><input th:field="*{sizes}" placeholder="38,39,40,41,42"><label>Tồn
+            kho</label><input type="number" min="0" th:field="*{stock}" required><label class="check-label"><input
+                type="checkbox" th:field="*{featured}"> Sản phẩm nổi bật</label>
+        <button class="btn btn-dark full">LƯU SẢN PHẨM</button>
+    </form>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

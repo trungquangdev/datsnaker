@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap">
+    <form class="auth-card" method="post" th:action="@{/login}"><p class="eyebrow">WELCOME BACK</p>
+        <h1>ĐĂNG NHẬP</h1>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <p class="success" th:if="${param.registered}">Đăng ký thành công. Hãy đăng nhập.</p>
+        <label>Tên đăng nhập</label><input name="username" required><label>Mật khẩu</label><input name="password"
+                                                                                                  type="password"
+                                                                                                  required>
+        <button class="btn btn-dark full">ĐĂNG NHẬP</button>
+        <p>Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a></p></form>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<header class="site-header" th:fragment="header">
+  <a class="logo" th:href="@{/}"><span>WEB BAN GIAY</span></a>
+  <nav>
+    <a th:href="@{/}">Trang chủ</a>
+    <a th:href="@{/products}">Sản phẩm</a>
+    <a th:href="@{/orders}">Đơn hàng</a>
+    <a th:if="${session.loggedInUser != null and session.loggedInUser.role == 'ADMIN'}" th:href="@{/admin}">Quản trị</a>
+  </nav>
+  <div class="header-actions">
+    <a th:href="@{/cart}">Giỏ hàng <span class="cart-icon">＋</span></a>
+    <a th:if="${session.loggedInUser == null}" th:href="@{/login}">Đăng nhập</a>
+    <span th:if="${session.loggedInUser != null}" th:text="${session.loggedInUser.fullName}"></span>
+    <a th:if="${session.loggedInUser != null}" th:href="@{/logout}">Đăng xuất</a>
+  </div>
+</header>

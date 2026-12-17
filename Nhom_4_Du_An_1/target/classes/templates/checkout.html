@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thanh toán</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap">
+    <form class="auth-card wide" method="post" th:action="@{/checkout}"><p class="eyebrow">ONE LAST STEP</p>
+        <h1>THÔNG TIN NHẬN HÀNG</h1>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+        <label>Người nhận</label><input name="receiverName" required><label>Số điện thoại</label><input name="phone"
+                                                                                                        required
+                                                                                                        pattern="[0-9]{9,11}"><label>Địa
+            chỉ nhận hàng</label><textarea name="address" rows="3" required></textarea><label>Ghi chú</label><textarea
+                name="note" rows="2"></textarea>
+        <button class="btn btn-dark full">XÁC NHẬN ĐẶT HÀNG</button>
+    </form>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

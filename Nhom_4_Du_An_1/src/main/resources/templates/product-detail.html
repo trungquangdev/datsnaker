@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section detail-layout">
+    <div class="detail-image"><img th:src="${product.imageUrl}" th:alt="${product.name}"></div>
+    <div class="detail-info"><p class="eyebrow" th:text="${product.brand}"></p>
+        <h1 th:text="${product.name}"></h1>
+        <p class="detail-price" th:text="${#numbers.formatDecimal(product.price,0,'COMMA',0,'POINT')} + ' đ'"></p>
+        <p class="muted" th:text="${product.description}"></p>
+        <p><strong>Kho còn: </strong><span th:text="${product.stock}"></span></p>
+        <form th:action="@{/cart/add}" method="post" class="buy-form">
+            <input type="hidden" name="productId" th:value="${product.id}">
+            <label>Chọn size</label><select name="size">
+            <option th:each="s : ${product.sizeList}" th:value="${s}" th:text="${s}"></option>
+        </select>
+            <label>Số lượng</label><input type="number" name="quantity" value="1" min="1" th:max="${product.stock}">
+            <button class="btn btn-dark" type="submit">THÊM VÀO GIỎ HÀNG</button>
+        </form>
+        <a class="text-link" th:href="@{/products}">← Quay lại cửa hàng</a></div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

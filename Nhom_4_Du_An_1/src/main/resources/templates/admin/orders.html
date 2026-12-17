@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý đơn hàng - Nhóm 4</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .admin-order {
+            padding: 40px 5%;
+        }
+
+        .admin-order h1 {
+            margin-bottom: 10px;
+        }
+
+        .order-description {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            background: #eee;
+        }
+
+        .detail-btn {
+            display: inline-block;
+            padding: 9px 14px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .detail-btn:hover {
+            background: #555;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #222;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-order">
+
+    <a class="back-btn" th:href="@{/admin}">
+        ← Quay lại trang quản trị
+    </a>
+
+    <p class="eyebrow">ADMIN / ORDER MANAGEMENT</p>
+
+    <h1 class="page-title">QUẢN LÝ ĐƠN HÀNG</h1>
+
+    <p class="order-description">
+        Theo dõi và xử lý tất cả đơn hàng của khách hàng.
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Người nhận</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="o : ${orders}">
+
+                <td th:text="${o.id}"></td>
+
+                <td th:text="${o.createdAt != null ?
+                    #temporals.format(o.createdAt,'dd/MM/yyyy HH:mm') : ''}">
+                </td>
+
+                <td th:text="${o.receiverName}"></td>
+
+                <td th:text="${o.phone}"></td>
+
+                <td th:text="${o.address}"></td>
+
+                <td th:text="${o.total != null ?
+                    #numbers.formatDecimal(o.total,0,'COMMA',0,'POINT') + ' đ' : '0 đ'}">
+                </td>
+
+                <td>
+                    <span class="status"
+                          th:text="${o.status}">
+                    </span>
+                </td>
+
+                <td>
+                    <a class="detail-btn"
+                       th:href="@{/admin/orders/{id}(id=${o.id})}">
+                        Xem chi tiết
+                    </a>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(orders)}">
+                <td colspan="8">
+                    Hiện chưa có đơn hàng nào.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

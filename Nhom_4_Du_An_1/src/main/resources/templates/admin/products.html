@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section"><p class="eyebrow">ADMIN / INVENTORY</p>
+    <h1 class="page-title">QUẢN LÝ SẢN PHẨM</h1><a class="btn btn-dark" th:href="@{/admin/products/new}">+ THÊM SẢN
+        PHẨM</a>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Thương hiệu</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.brand}"></td>
+                <td th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' đ'"></td>
+                <td th:text="${p.stock}"></td>
+                <td><a th:href="@{/admin/products/edit/{id}(id=${p.id})}">Sửa</a>
+                    <form class="inline-form" th:action="@{/admin/products/delete/{id}(id=${p.id})}" method="post"
+                          onsubmit="return confirm('Bạn chắc chắn muốn xóa?')">
+                        <button class="remove-btn">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

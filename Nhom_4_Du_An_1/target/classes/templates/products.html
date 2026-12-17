@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section"><p class="eyebrow">THE COLLECTION</p>
+    <h1 class="page-title">TẤT CẢ SẢN PHẨM</h1>
+    <form class="search-form" th:action="@{/products}" method="get"><input name="keyword" th:value="${keyword}"
+                                                                           placeholder="Tìm theo tên giày hoặc thương hiệu...">
+        <button class="btn btn-dark">Tìm kiếm</button>
+    </form>
+    <div class="product-grid">
+        <article class="product-card" th:each="p : ${products}">
+            <a th:href="@{/products/{id}(id=${p.id})}"><img th:src="${p.imageUrl}" th:alt="${p.name}"></a>
+            <div class="product-meta"><span th:text="${p.brand}"></span><span th:text="${p.category}"></span></div>
+            <h3><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></h3>
+            <div class="product-bottom"><strong
+                    th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' đ'"></strong><a
+                    th:href="@{/products/{id}(id=${p.id})}">Xem →</a></div>
+        </article>
+    </div>
+    <p th:if="${#lists.isEmpty(products)}">Không tìm thấy sản phẩm phù hợp.</p></main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

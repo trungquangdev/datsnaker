@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đơn hàng của tôi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section"><p class="eyebrow">ORDER HISTORY</p>
+    <h1 class="page-title">ĐƠN HÀNG CỦA TÔI</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Người nhận</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.id}"></td>
+                <td th:text="${#temporals.format(o.createdAt,'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${o.receiverName}"></td>
+                <td th:text="${#numbers.formatDecimal(o.total,0,'COMMA',0,'POINT')} + ' đ'"></td>
+                <td><span class="status" th:text="${o.status}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p th:if="${#lists.isEmpty(orders)}">Bạn chưa có đơn hàng nào.</p></main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

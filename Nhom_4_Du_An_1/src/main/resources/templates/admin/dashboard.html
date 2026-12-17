@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="section"><p class="eyebrow">CONTROL CENTER</p>
+    <h1 class="page-title">QUẢN TRỊ HỆ THỐNG</h1>
+    <div class="admin-stats">
+        <div class="stat-card"><span>Sản phẩm</span><strong th:text="${productCount}"></strong></div>
+        <div class="stat-card"><span>Đơn hàng</span><strong th:text="${orderCount}"></strong></div>
+    </div>
+    <a class="btn btn-dark" th:href="@{/admin/products}">QUẢN LÝ SẢN PHẨM</a>
+    <a th:href="@{/admin/orders}" class="btn">Quản lý đơn hàng</a>
+    <h2 class="subheading">Đơn hàng gần đây</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Khách hàng</th>
+                <th>Số điện thoại</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.id}"></td>
+                <td th:text="${o.receiverName}"></td>
+                <td th:text="${o.phone}"></td>
+                <td th:text="${#numbers.formatDecimal(o.total,0,'COMMA',0,'POINT')} + ' đ'"></td>
+                <td th:text="${o.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
